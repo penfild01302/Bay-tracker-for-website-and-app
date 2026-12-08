@@ -1,3 +1,5 @@
+<p align="center"><img src="download/banner.svg" alt="Bay Tracker – bay status board" width="100%"></p>
+
 # Bay Tracker
 
 Bay status board for the distribution centre: **green = free, red = full, purple = VOR**.

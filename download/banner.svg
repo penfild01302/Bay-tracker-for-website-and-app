@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Bay Tracker – bay status board">
+  <defs><clipPath id="r"><rect width="1200" height="300" rx="24"/></clipPath></defs><g clip-path="url(#r)"><rect width="1200" height="300" fill="#0058A3"/>
+  <rect x="0" y="262" width="1200" height="38" fill="#FFDB00"/>
+  <rect x="0" y="262" width="1200" height="14" fill="#0058A3"/></g>
+  <!-- app icon -->
+  <g transform="translate(64,62)">
+    <rect width="132" height="132" rx="30" fill="#00477F"/>
+    <rect x="22" y="22" width="40" height="40" rx="10" fill="#FFDB00"/>
+    <rect x="70" y="22" width="40" height="40" rx="10" fill="#FFDB00"/>
+    <rect x="22" y="70" width="40" height="40" rx="10" fill="#FFDB00"/>
+    <rect x="70" y="70" width="40" height="40" rx="10" fill="#FFDB00"/>
+  </g>
+  <text x="228" y="140" font-family="Segoe UI Black, Arial Black, Helvetica, Arial, sans-serif" font-weight="900" font-size="76" fill="#FFDB00">Bay Tracker</text>
+  <text x="232" y="186" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#FFFFFF" fill-opacity="0.9">Distribution centre · bay status board</text>
+  <!-- tiles -->
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle" fill="#FFFFFF">
+    <rect x="808" y="62" width="104" height="92" rx="16" fill="#2E7D32"/>
+    <text x="860" y="112" font-size="36">48</text><text x="860" y="138" font-size="15" letter-spacing="1.5">FREE</text>
+    <rect x="928" y="62" width="104" height="92" rx="16" fill="#C62828"/>
+    <text x="980" y="112" font-size="36">52</text><text x="980" y="138" font-size="15" letter-spacing="1.5">FULL</text>
+    <rect x="1048" y="62" width="104" height="92" rx="16" fill="#6A1B9A"/>
+    <text x="1100" y="108" font-size="34">117</text><text x="1100" y="130" font-size="14" letter-spacing="1.5">VOR</text><text x="1100" y="146" font-size="12" fill-opacity="0.85">2 days</text>
+    <text x="860" y="196" font-size="18" fill="#FFFFFF" fill-opacity="0.9" font-weight="600">Free</text>
+    <text x="980" y="196" font-size="18" fill="#FFFFFF" fill-opacity="0.9" font-weight="600">Full</text>
+    <text x="1100" y="196" font-size="18" fill="#FFFFFF" fill-opacity="0.9" font-weight="600">Out of use</text>
+  </g>
+</svg>
