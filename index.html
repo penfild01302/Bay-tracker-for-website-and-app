@@ -425,6 +425,7 @@ function copyText(text){
   return Promise.resolve(fallback());
 }
 function openLink(url){window.open(url,"_blank","noopener");}
+function openPopup(url){var W=520,H=640,w=null;var l=Math.max(0,(window.screenX||0)+((window.outerWidth||W)-W)/2),t=Math.max(0,(window.screenY||0)+((window.outerHeight||H)-H)/2);try{w=window.open(url,"bt_teams","popup=yes,width="+W+",height="+H+",left="+Math.round(l)+",top="+Math.round(t));}catch(e){}if(w){try{w.opener=null;w.focus();}catch(e){}}else{openLink(url);}}
 
 /* People */
 function getPeople(){try{var p=JSON.parse(lsGet(PKEY)||"[]");return Array.isArray(p)?p.filter(function(x){return x&&x.email;}):[];}catch(e){return [];}}
@@ -436,9 +437,9 @@ function openSend(){
     m.appendChild(el("h3",null,"Send to Teams"));
     var pre=el("pre","preview",msg);m.appendChild(pre);
     var find=btn("b big","🔍 Find anyone in Teams",function(){
+      openPopup("https://teams.microsoft.com/share?href="+encodeURIComponent(WEB_URL)+"&msgText="+encodeURIComponent(msg));
       copyText(msg).then(function(ok){
-        note.textContent=ok?"Message copied – if Teams opens without it, paste it (Ctrl+V)":"Could not copy – select the message above and copy it manually";
-        openLink("https://teams.microsoft.com/share?href="+encodeURIComponent(WEB_URL)+"&msgText="+encodeURIComponent(msg));
+        note.textContent=ok?"Search a name in the Teams box. Message also copied – paste it (Ctrl+V) if it is missing.":"Search a name in the Teams box. If the message is missing, copy it from above.";
       });
     });
     m.appendChild(find);

@@ -38,6 +38,11 @@ The phone app and Windows program check for updates each time they start.
 
 ## Version history
 
+### 2.7 – 8 Dec 2026
+- **Find anyone in Teams** opens as a small pop-up box over the app (web app and Windows), not a full new page.
+  Type a name in Teams' own search bar and pick from the dropdown.
+- Windows uses an Edge app window for the pop-up. Phones still open Teams normally.
+
 ### 2.6 – 8 Dec 2026
 - **IKEA font**: the web app, Windows program and GitHub banner use Noto IKEA when the computer has it installed
   (IKEA work PCs), otherwise Noto Sans, which IKEA's font is based on. The font itself is never shipped with the app.
