@@ -1,8 +1,11 @@
-# Bay Tracker – web app
+# Bay Tracker
 
-Live: https://penfild01302.github.io/Bay-tracker-for-website-and-app/
+Bay status board for the distribution centre: **green = free, red = full, purple = VOR**.
+Two tabs: **Transit** (South 48–60, North 117–127) and **Goods In** (H3 South 13–20, H4 South 24–33, White Goods 84–87, H4 North 91–101, H6 North 117–127).
 
-Bay status board (Transit and Goods In). Open on a PC or phone. In Edge or Chrome, use "Install app" to put it on the desktop or home screen. Each device keeps its own board.
+**Open the web app:** https://penfild01302.github.io/Bay-tracker-for-website-and-app/
+
+**Latest version: 2.5** – update check at start-up. See the full **[overview and version history](CHANGELOG.md)**.
 
 **Downloads:**
 
