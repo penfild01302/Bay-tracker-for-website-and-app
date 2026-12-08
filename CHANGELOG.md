@@ -38,6 +38,12 @@ The phone app and Windows program check for updates each time they start.
 
 ## Version history
 
+### 2.9 – 8 Dec 2026
+- Teams message tidied:
+  - Title is now **"Bay Status – <tab>"** (capital S).
+  - The "Free bays: X / Y" line is removed.
+  - Every free bay is written out (`30, 31, 32, 33`) instead of ranges (`30–33`).
+
 ### 2.8 – 8 Dec 2026
 - Teams message now ends with the **VOR bays**, e.g. `VOR: 52 (2 days), 117 (Today)` – or `VOR: none`.
 - **Web and Windows: cleaner Teams messages**, like the phone app – no web link and no extra first line,
