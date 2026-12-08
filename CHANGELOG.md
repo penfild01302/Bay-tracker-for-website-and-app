@@ -3,7 +3,7 @@
 ## Overview
 
 Bay Tracker is a bay status board for the distribution centre. Each bay shows as a tile:
-**green = free**, **red = full**, **purple = VOR** (blocked / vehicle off road, with how many days).
+**green = free**, **red = full**, **purple = VOR** (bay out of use, with how many days).
 
 | Tab | Groups and bays | Starts as |
 |---|---|---|
@@ -15,7 +15,7 @@ Each tab keeps its own bays (117–127 on Transit and on Goods In are separate).
 **What you can do**
 
 - **Tap** a bay: free ↔ full.
-- **Hold** a bay: VOR on / off. The tile shows "VOR" and "Today", "1 day", "2 days"…
+- **Hold** a bay: VOR (bay out of use) on / off. The tile shows "VOR" and "Today", "1 day", "2 days"…
 - **Reset**: puts the tab you are on back to its default (asks first). Clears VOR too.
 - **🎤 Speak**: "bay 52 full", "bay 120 free", "bays 50 to 53 empty", "reset all".
 - **📤 Send**: sends the free bays of the tab to a person in Microsoft Teams
@@ -45,7 +45,7 @@ The phone app and Windows program check for updates each time they start.
 - Install 2.5 by hand once; after that, updates are offered automatically.
 
 ### 2.4 – 8 Dec 2026
-- **VOR**: hold a bay to mark it blocked. Purple tile with bay number, "VOR" and days ("Today", "1 day", "2 days"…).
+- **VOR** (bay out of use): hold a bay to mark it out of use. Purple tile with bay number, "VOR" and days ("Today", "1 day", "2 days"…).
 - Hold again to clear: the bay goes back to what it was before.
 - VOR counter in the header (only shows when a bay is VOR). VOR bays never count or send as free.
 - Added to the phone app, web app and Windows program.
