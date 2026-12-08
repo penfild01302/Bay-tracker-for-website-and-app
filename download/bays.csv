@@ -1,0 +1,69 @@
+Title,Area,Group,BayNumber,Status,SortOrder
+Transit 48,Transit,South side,48,Free,1
+Transit 49,Transit,South side,49,Free,2
+Transit 50,Transit,South side,50,Free,3
+Transit 51,Transit,South side,51,Free,4
+Transit 52,Transit,South side,52,Free,5
+Transit 53,Transit,South side,53,Free,6
+Transit 54,Transit,South side,54,Free,7
+Transit 55,Transit,South side,55,Free,8
+Transit 56,Transit,South side,56,Free,9
+Transit 57,Transit,South side,57,Free,10
+Transit 58,Transit,South side,58,Free,11
+Transit 59,Transit,South side,59,Free,12
+Transit 60,Transit,South side,60,Free,13
+Transit 117,Transit,North side,117,Free,14
+Transit 118,Transit,North side,118,Free,15
+Transit 119,Transit,North side,119,Free,16
+Transit 120,Transit,North side,120,Free,17
+Transit 121,Transit,North side,121,Free,18
+Transit 122,Transit,North side,122,Free,19
+Transit 123,Transit,North side,123,Free,20
+Transit 124,Transit,North side,124,Free,21
+Transit 125,Transit,North side,125,Free,22
+Transit 126,Transit,North side,126,Free,23
+Transit 127,Transit,North side,127,Free,24
+Goods In 13,Goods In,H3 South,13,Full,25
+Goods In 14,Goods In,H3 South,14,Full,26
+Goods In 15,Goods In,H3 South,15,Full,27
+Goods In 16,Goods In,H3 South,16,Full,28
+Goods In 17,Goods In,H3 South,17,Full,29
+Goods In 18,Goods In,H3 South,18,Full,30
+Goods In 19,Goods In,H3 South,19,Full,31
+Goods In 20,Goods In,H3 South,20,Full,32
+Goods In 24,Goods In,H4 South,24,Full,33
+Goods In 25,Goods In,H4 South,25,Full,34
+Goods In 26,Goods In,H4 South,26,Full,35
+Goods In 27,Goods In,H4 South,27,Full,36
+Goods In 28,Goods In,H4 South,28,Full,37
+Goods In 29,Goods In,H4 South,29,Full,38
+Goods In 30,Goods In,H4 South,30,Full,39
+Goods In 31,Goods In,H4 South,31,Full,40
+Goods In 32,Goods In,H4 South,32,Full,41
+Goods In 33,Goods In,H4 South,33,Full,42
+Goods In 84,Goods In,White Goods,84,Full,43
+Goods In 85,Goods In,White Goods,85,Full,44
+Goods In 86,Goods In,White Goods,86,Full,45
+Goods In 87,Goods In,White Goods,87,Full,46
+Goods In 91,Goods In,H4 North,91,Full,47
+Goods In 92,Goods In,H4 North,92,Full,48
+Goods In 93,Goods In,H4 North,93,Full,49
+Goods In 94,Goods In,H4 North,94,Full,50
+Goods In 95,Goods In,H4 North,95,Full,51
+Goods In 96,Goods In,H4 North,96,Full,52
+Goods In 97,Goods In,H4 North,97,Full,53
+Goods In 98,Goods In,H4 North,98,Full,54
+Goods In 99,Goods In,H4 North,99,Full,55
+Goods In 100,Goods In,H4 North,100,Full,56
+Goods In 101,Goods In,H4 North,101,Full,57
+Goods In 117,Goods In,H6 North,117,Full,58
+Goods In 118,Goods In,H6 North,118,Full,59
+Goods In 119,Goods In,H6 North,119,Full,60
+Goods In 120,Goods In,H6 North,120,Full,61
+Goods In 121,Goods In,H6 North,121,Full,62
+Goods In 122,Goods In,H6 North,122,Full,63
+Goods In 123,Goods In,H6 North,123,Full,64
+Goods In 124,Goods In,H6 North,124,Full,65
+Goods In 125,Goods In,H6 North,125,Full,66
+Goods In 126,Goods In,H6 North,126,Full,67
+Goods In 127,Goods In,H6 North,127,Full,68
