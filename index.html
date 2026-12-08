@@ -42,7 +42,11 @@ main{padding:16px}
 .tile{border:0;border-radius:14px;color:#fff;min-height:68px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;transition:transform .08s,filter .15s}
 .tile b{font-size:24px;font-weight:800}
 .tile small{font-size:10px;letter-spacing:1.2px;font-weight:700;opacity:.92;margin-top:3px}
-.tile.free{background:var(--green)}.tile.full{background:var(--red)}
+.tile.free{background:var(--green)}.tile.full{background:var(--red)}.tile.vor{background:#6A1B9A}
+.tile{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.tile small.dur{font-size:8.6px;letter-spacing:.3px;font-weight:600;opacity:.85;margin-top:2px}
+.stat.vor b{color:#6A1B9A}.stat[hidden]{display:none}
+.legend{margin:14px 0 0;font-size:13px;color:var(--grey);text-align:center}.legend span{margin:0 8px;font-weight:600;white-space:nowrap}
 .tile:hover{filter:brightness(1.1)}.tile:active{transform:scale(.94)}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px rgba(0,0,0,.06)}
 .bar .wrap{display:flex;gap:10px}
@@ -80,11 +84,11 @@ select:focus,input:focus{border-color:var(--blue)}
 <body>
 <header><div class="wrap">
   <div class="top"><div><h1>Bay Tracker</h1><p class="sub">Distribution centre · bay status</p></div>
-    <div class="stats" aria-live="polite"><div class="stat free"><b id="nFree">0</b><span>FREE</span></div><div class="stat full"><b id="nFull">0</b><span>FULL</span></div></div></div>
+    <div class="stats" aria-live="polite"><div class="stat free"><b id="nFree">0</b><span>FREE</span></div><div class="stat full"><b id="nFull">0</b><span>FULL</span></div><div class="stat vor" id="statVor" hidden><b id="nVor">0</b><span>VOR</span></div></div></div>
   <p class="updated" id="updated"></p>
   <div class="tabs" role="tablist" id="tabs" aria-label="Area"></div>
 </div></header>
-<main><div class="wrap"><div class="cards" id="cards"></div><div class="getandroid"><img src="download/qr-android.svg" alt="QR code: scan to download the Android app" width="132" height="132"><div><strong>Get it on your Android phone</strong><span>Scan the code with the phone camera, or tap the button.</span></div></div><p class="getapp"><a href="download/BayTracker.apk" download="BayTracker.apk">📱 Download for Android</a> <a href="download/BayTracker.exe" download="BayTracker.exe">💻 Windows app (.exe)</a> <a href="download/BayTracker-Teams.zip" download="BayTracker-Teams.zip">👥 Teams app (.zip)</a></p></div></main>
+<main><div class="wrap"><div class="cards" id="cards"></div><p class="legend"><span style="color:#2E7D32">● Free</span><span style="color:#C62828">● Full</span><span style="color:#6A1B9A">● VOR – hold a bay</span></p><div class="getandroid"><img src="download/qr-android.svg" alt="QR code: scan to download the Android app" width="132" height="132"><div><strong>Get it on your Android phone</strong><span>Scan the code with the phone camera, or tap the button.</span></div></div><p class="getapp"><a href="download/BayTracker.apk" download="BayTracker.apk">📱 Download for Android</a> <a href="download/BayTracker.exe" download="BayTracker.exe">💻 Windows app (.exe)</a> <a href="download/BayTracker-Teams.zip" download="BayTracker-Teams.zip">👥 Teams app (.zip)</a></p></div></main>
 <div class="bar"><div class="wrap">
   <button class="btn y" id="bSpeak" aria-label="Speak a bay command">🎤 Speak</button>
   <button class="btn b" id="bSend" aria-label="Send bay status to Teams">📤 Send</button>
@@ -205,11 +209,11 @@ function compress(list){
 }
 function buildMessage(ai){
   var a=AREAS[ai],full=0;
-  a.groups.forEach(function(g){for(var b=g.first;b<=g.last;b++)if(isFull(ai,b))full++;});
+  a.groups.forEach(function(g){for(var b=g.first;b<=g.last;b++)if(isFull(ai,b)||isVor(ai,b))full++;});
   var t=areaTotal(a);
   var lines=["Bay status – "+a.name,"Free bays: "+(t-full)+" / "+t];
   a.groups.forEach(function(g){
-    var f=[];for(var b=g.first;b<=g.last;b++)if(!isFull(ai,b))f.push(b);
+    var f=[];for(var b=g.first;b<=g.last;b++)if(!isFull(ai,b)&&!isVor(ai,b))f.push(b);
     lines.push(g.name+": "+(f.length?compress(f):"none free"));
   });
   return lines.join("\n");
@@ -220,10 +224,10 @@ var KEY="baytracker_v3",PKEY="baytracker_people";
 var memStore={};
 function lsGet(k){try{var v=window.localStorage.getItem(k);if(v!==null)return v;}catch(e){}return memStore.hasOwnProperty(k)?memStore[k]:null;}
 function lsSet(k,v){memStore[k]=v;try{window.localStorage.setItem(k,v);}catch(e){}}
-var fullSet={},area=0,lastChange=0;
+var fullSet={},vorMap={},area=0,lastChange=0;
 function applyDefaults(ai){
   var a=AREAS[ai];
-  a.groups.forEach(function(g){for(var b=g.first;b<=g.last;b++){var k=ai+":"+b;if(a.startsFull)fullSet[k]=1;else delete fullSet[k];}});
+  a.groups.forEach(function(g){for(var b=g.first;b<=g.last;b++){var k=ai+":"+b;if(a.startsFull)fullSet[k]=1;else delete fullSet[k];delete vorMap[k];}});
 }
 function load(){
   var st=null;
@@ -232,13 +236,24 @@ function load(){
     (Array.isArray(st.full)?st.full:[]).forEach(function(k){fullSet[k]=1;});
     area=(st.area>=0&&st.area<AREAS.length)?st.area|0:0;
     lastChange=+st.lastChange||0;
+    if(st.vor&&typeof st.vor==="object"&&!Array.isArray(st.vor)){
+      Object.keys(st.vor).forEach(function(k){var v=st.vor[k];if(v&&typeof v==="object"&&/^\d+:\d+$/.test(k))vorMap[k]={prev:!!v.prev,since:+v.since||Date.now()};});
+    }
   }else{
     AREAS.forEach(function(_,i){applyDefaults(i);});
     save();
   }
 }
-function save(){lsSet(KEY,JSON.stringify({full:Object.keys(fullSet),area:area,lastChange:lastChange,defaultsApplied:true}));}
+function save(){lsSet(KEY,JSON.stringify({full:Object.keys(fullSet),area:area,lastChange:lastChange,vor:vorMap,defaultsApplied:true}));}
 function isFull(ai,bay){return fullSet[ai+":"+bay]===1;}
+function isVor(ai,bay){return Object.prototype.hasOwnProperty.call(vorMap,ai+":"+bay);}
+/*VORTIME-BEGIN*/
+function formatVor(ms){
+  var d=Math.floor(ms/86400000);
+  if(!(d>=1))return "Today";
+  return d===1?"1 day":d+" days";
+}
+/*VORTIME-END*/
 function touch(){lastChange=Date.now();save();}
 
 /* Helpers */
@@ -275,7 +290,7 @@ function buildContent(){
     for(var b=g.first;b<=g.last;b++){
       (function(bay){
         var t=el("button","tile");t.type="button";
-        t.onclick=function(){toggle(bay);};
+        attachHold(t,bay);
         tileEls[bay]=t;grid.appendChild(t);
       })(b);
     }
@@ -285,18 +300,28 @@ function buildContent(){
 function refreshBay(bay){
   var t=tileEls[bay];if(!t)return;
   var f=isFull(area,bay);
-  t.className="tile "+(f?"full":"free");
-  t.textContent="";t.appendChild(el("b",null,String(bay)));t.appendChild(el("small",null,f?"FULL":"FREE"));
-  t.setAttribute("aria-label","Bay "+bay+", "+(f?"full":"free"));
+  t.textContent="";t.appendChild(el("b",null,String(bay)));
+  if(isVor(area,bay)){
+    var d=formatVor(Date.now()-vorMap[area+":"+bay].since);
+    t.className="tile vor";
+    t.appendChild(el("small",null,"VOR"));t.appendChild(el("small","dur",d));
+    t.setAttribute("aria-label","Bay "+bay+", VOR, "+d.toLowerCase());
+  }else{
+    t.className="tile "+(f?"full":"free");
+    t.appendChild(el("small",null,f?"FULL":"FREE"));
+    t.setAttribute("aria-label","Bay "+bay+", "+(f?"full":"free"));
+  }
 }
 function refreshCounters(){
-  var a=AREAS[area],full=0;
+  var a=AREAS[area],full=0,vor=0,fr=0;
   a.groups.forEach(function(g,gi){
     var free=0;
-    for(var b=g.first;b<=g.last;b++){if(isFull(area,b))full++;else free++;}
+    for(var b=g.first;b<=g.last;b++){if(isVor(area,b))vor++;else if(isFull(area,b))full++;else free++;}
+    fr+=free;
     $("gf"+gi).textContent=free+" free";
   });
-  $("nFree").textContent=areaTotal(a)-full;$("nFull").textContent=full;
+  $("nFree").textContent=fr;$("nFull").textContent=full;
+  $("nVor").textContent=vor;$("statVor").hidden=vor<1;
   $("updated").textContent=lastChange?"Last change: "+fmtDate(lastChange):"No changes yet";
 }
 function refreshTabs(){AREAS.forEach(function(_,i){$("tab"+i).setAttribute("aria-selected",i===area?"true":"false");});}
@@ -307,8 +332,43 @@ function selectArea(i){
   area=i;save();buildContent();refreshTabs();refreshAll();window.scrollTo(0,0);
 }
 function toggle(bay){
+  if(isVor(area,bay)){toast("Bay "+bay+" is VOR \u2013 hold to clear");return;}
   if(isFull(area,bay))delete fullSet[area+":"+bay];else fullSet[area+":"+bay]=1;
   touch();refreshBay(bay);refreshCounters();
+}
+function toggleVor(bay){
+  var k=area+":"+bay;
+  if(isVor(area,bay)){
+    if(vorMap[k].prev)fullSet[k]=1;else delete fullSet[k];
+    delete vorMap[k];
+    toast("Bay "+bay+" VOR cleared");
+  }else{
+    vorMap[k]={prev:isFull(area,bay),since:Date.now()};
+    toast("Bay "+bay+" \u2192 VOR");
+  }
+  try{if(navigator.vibrate)navigator.vibrate(30);}catch(e){}
+  touch();refreshBay(bay);refreshCounters();
+}
+var holdFiredAt=0,suppressClick=false;
+function attachHold(t,bay){
+  var timer=null,sx=0,sy=0;
+  function cancel(){if(timer){clearTimeout(timer);timer=null;}}
+  t.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    cancel();suppressClick=false;sx=e.clientX;sy=e.clientY;
+    timer=setTimeout(function(){timer=null;holdFiredAt=Date.now();suppressClick=true;toggleVor(bay);},550);
+  });
+  t.addEventListener("pointermove",function(e){if(timer&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10))cancel();});
+  ["pointerup","pointercancel","pointerleave"].forEach(function(n){t.addEventListener(n,cancel);});
+  t.addEventListener("contextmenu",function(e){
+    e.preventDefault();
+    if(Date.now()-holdFiredAt<1000)return;
+    holdFiredAt=Date.now();toggleVor(bay);
+  });
+  t.addEventListener("click",function(e){
+    if(suppressClick){suppressClick=false;e.preventDefault();return;}
+    toggle(bay);
+  });
 }
 function resetCurrent(){applyDefaults(area);touch();refreshAll();}
 
@@ -474,7 +534,7 @@ function handleVoice(list){
     if(!areaContains(AREAS[area],real[0])){var t=areaIndexOf(real[0]);if(t>=0)selectArea(t);}
     real=real.filter(function(n){return areaContains(AREAS[area],n);});
     real.forEach(function(n){
-      if(cmd.occupied)fullSet[area+":"+n]=1;else delete fullSet[area+":"+n];
+      delete vorMap[area+":"+n];if(cmd.occupied)fullSet[area+":"+n]=1;else delete fullSet[area+":"+n];
       refreshBay(n);
     });
     touch();refreshCounters();
@@ -486,6 +546,7 @@ function handleVoice(list){
 
 /* Init */
 load();buildTabs();buildContent();refreshTabs();refreshAll();
+setInterval(function(){Object.keys(tileEls).forEach(function(b){if(isVor(area,+b))refreshBay(+b);});},60000);
 $("bSpeak").onclick=startVoice;$("bSend").onclick=openSend;$("bReset").onclick=confirmReset;
 if("serviceWorker" in navigator&&location.protocol==="https:"){
   window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
