@@ -218,6 +218,9 @@ function buildMessage(ai){
     var f=[];for(var b=g.first;b<=g.last;b++)if(!isFull(ai,b)&&!isVor(ai,b))f.push(b);
     lines.push(g.name+": "+(f.length?compress(f):"none free"));
   });
+  var vors=[],now=Date.now();
+  a.groups.forEach(function(g){for(var b=g.first;b<=g.last;b++)if(isVor(ai,b))vors.push(b+" ("+formatVor(now-vorMap[ai+":"+b].since)+")");});
+  lines.push("VOR: "+(vors.length?vors.join(", "):"none"));
   return lines.join("\n");
 }
 
@@ -425,7 +428,7 @@ function copyText(text){
   return Promise.resolve(fallback());
 }
 function openLink(url){window.open(url,"_blank","noopener");}
-function openPopup(url){var W=520,H=640,w=null;var l=Math.max(0,(window.screenX||0)+((window.outerWidth||W)-W)/2),t=Math.max(0,(window.screenY||0)+((window.outerHeight||H)-H)/2);try{w=window.open(url,"bt_teams","popup=yes,width="+W+",height="+H+",left="+Math.round(l)+",top="+Math.round(t));}catch(e){}if(w){try{w.opener=null;w.focus();}catch(e){}}else{openLink(url);}}
+function openPopup(url,W,H){W=W||520;H=H||640;var w=null;var l=Math.max(0,(window.screenX||0)+((window.outerWidth||W)-W)/2),t=Math.max(0,(window.screenY||0)+((window.outerHeight||H)-H)/2);try{w=window.open(url,"bt_teams","popup=yes,width="+W+",height="+H+",left="+Math.round(l)+",top="+Math.round(t));}catch(e){}if(w){try{w.opener=null;w.focus();}catch(e){}}else{openLink(url);}}
 
 /* People */
 function getPeople(){try{var p=JSON.parse(lsGet(PKEY)||"[]");return Array.isArray(p)?p.filter(function(x){return x&&x.email;}):[];}catch(e){return [];}}
@@ -437,10 +440,10 @@ function openSend(){
     m.appendChild(el("h3",null,"Send to Teams"));
     var pre=el("pre","preview",msg);m.appendChild(pre);
     var find=btn("b big","🔍 Find anyone in Teams",function(){
-      openPopup("https://teams.microsoft.com/share?href="+encodeURIComponent(WEB_URL)+"&msgText="+encodeURIComponent(msg));
       copyText(msg).then(function(ok){
-        note.textContent=ok?"Search a name in the Teams box. Message also copied – paste it (Ctrl+V) if it is missing.":"Search a name in the Teams box. If the message is missing, copy it from above.";
+        note.textContent=ok?"Message copied. In Teams: start a chat with the person (✎ New chat), click the message box, press Ctrl+V, then Send.":"Could not copy – select the message above, copy it, then paste it in Teams.";
       });
+      openPopup("https://teams.microsoft.com/",760,720);
     });
     m.appendChild(find);
     var note=el("p","note","");m.appendChild(note);
@@ -463,7 +466,8 @@ function openSend(){
       var p=getPeople(),i=parseInt(sel.value,10);
       if(isNaN(i)||!p[i]){toast("Pick or add a person first");return;}
       copyText(msg);
-      openLink("https://teams.microsoft.com/l/chat/0/0?users="+encodeURIComponent(p[i].email)+"&message="+encodeURIComponent(msg));
+      openLink("https://teams.microsoft.com/l/chat/0/0?users="+encodeURIComponent(p[i].email)+"&message="+encodeURIComponent(msg.replace(/\n/g,"\n\n")));
+      note.textContent="Teams opens their chat with the message. If it is missing or on one line, press Ctrl+V – it is copied.";
     }));
     m.appendChild(row);
     var act=el("div","actions");act.appendChild(btn("w","Close",closeModal));m.appendChild(act);

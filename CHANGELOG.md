@@ -38,6 +38,15 @@ The phone app and Windows program check for updates each time they start.
 
 ## Version history
 
+### 2.8 – 8 Dec 2026
+- Teams message now ends with the **VOR bays**, e.g. `VOR: 52 (2 days), 117 (Today)` – or `VOR: none`.
+- **Web and Windows: cleaner Teams messages**, like the phone app – no web link and no extra first line,
+  each group on its own line.
+  - *Find anyone in Teams*: the message is copied, Teams opens in a small window; start a chat with the person
+    and press **Ctrl+V**.
+  - *Saved person*: their chat opens with the message typed in (it is also copied, in case Teams drops it).
+- Phone app 2.8 (VOR line) – offered by the update check.
+
 ### 2.7 – 8 Dec 2026
 - **Find anyone in Teams** opens as a small pop-up box over the app (web app and Windows), not a full new page.
   Type a name in Teams' own search bar and pick from the dropdown.
