@@ -10,10 +10,10 @@
     <rect x="22" y="70" width="40" height="40" rx="10" fill="#FFDB00"/>
     <rect x="70" y="70" width="40" height="40" rx="10" fill="#FFDB00"/>
   </g>
-  <text x="228" y="140" font-family="Segoe UI Black, Arial Black, Helvetica, Arial, sans-serif" font-weight="900" font-size="76" fill="#FFDB00">Bay Tracker</text>
-  <text x="232" y="186" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#FFFFFF" fill-opacity="0.9">Distribution centre · bay status board</text>
+  <text x="228" y="140" font-family="Noto IKEA, IKEA Sans, Noto Sans, Segoe UI, Helvetica, Arial, sans-serif" font-weight="900" font-size="76" fill="#FFDB00">Bay Tracker</text>
+  <text x="232" y="186" font-family="Noto IKEA, IKEA Sans, Noto Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#FFFFFF" fill-opacity="0.9">Distribution centre · bay status board</text>
   <!-- tiles -->
-  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle" fill="#FFFFFF">
+  <g font-family="Noto IKEA, IKEA Sans, Noto Sans, Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle" fill="#FFFFFF">
     <rect x="808" y="62" width="104" height="92" rx="16" fill="#2E7D32"/>
     <text x="860" y="112" font-size="36">48</text><text x="860" y="138" font-size="15" letter-spacing="1.5">FREE</text>
     <rect x="928" y="62" width="104" height="92" rx="16" fill="#C62828"/>

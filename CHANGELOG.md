@@ -38,6 +38,12 @@ The phone app and Windows program check for updates each time they start.
 
 ## Version history
 
+### 2.6 – 8 Dec 2026
+- **IKEA font**: the web app, Windows program and GitHub banner use Noto IKEA when the computer has it installed
+  (IKEA work PCs), otherwise Noto Sans, which IKEA's font is based on. The font itself is never shipped with the app.
+- Windows 2.6 is the first version offered through the automatic update check.
+- Phone app unchanged (Android uses the phone's own font).
+
 ### 2.5 – 8 Dec 2026
 - **Update check** at start-up on the phone app and Windows program. If a newer version is out, it asks "Update now / Later".
   - Phone: downloads the new APK, tap the notification to install.
